@@ -2,7 +2,7 @@
 
 **An ASL explanation, a demonstration, then time to try it.**
 
-[Download the complete studio](https://github.com/aviad12g/av/raw/refs/heads/master/turncue/TurnCue.html) · [Watch the 84-second demo](https://youtu.be/s0NuKW5vrtY) · [Read the captions](docs/TurnCue.vtt) · [Open the original web demo](https://turncue.aviadcoh.chatgpt.site/)
+[Open TurnCue](https://aviad12g.github.io/av/) · [Portable studio](TurnCue.html) · [Watch the 84-second demo](https://youtu.be/s0NuKW5vrtY) · [Read the captions](docs/TurnCue.vtt) · [Open the original web demo](https://turncue.aviadcoh.chatgpt.site/)
 
 ![TurnCue showing a paper jet with five lesson steps and an independent playback control](docs/lesson.png)
 
@@ -10,9 +10,9 @@ A student following a craft tutorial can miss a small hand movement while lookin
 
 ## Try the new player in 30 seconds
 
-Open **TurnCue.html** in a modern desktop browser. Everything needed for the rehearsal is included. Select **Try both tracks**, turn on **Wait before action** and press Play. Read the first card, then look away for a few seconds. The fold waits until you choose **Show action** or press **A**. Press **S** to revisit the explanation. Pause after each step is a separate setting, so you decide when to start watching and when to try the step yourself.
+Open [the studio](https://aviad12g.github.io/av/). No account or key is needed for this rehearsal. Select **Try both tracks**, turn on **Wait before action** and press Play. Read the first card, then look away for a few seconds. The fold waits until you choose **Show action** or press **A**. Press **S** to revisit the explanation. Pause after each step is a separate setting, so you decide when to start watching and when to try the step yourself.
 
-The downloadable edition adds the learner-controlled pause, direct two-track preview and keyboard shortcuts. The original web demo and walkthrough show the earlier automatic transition. Use the hosted app or a local web server for live recognition if your browser restricts requests from downloaded files.
+The live and portable editions add the learner-controlled pause, direct two-track preview and keyboard shortcuts. The original web demo and walkthrough show the earlier automatic transition. For offline use, open [TurnCue.html](TurnCue.html) on GitHub and choose **Download raw file**. Open the saved file in a browser. Use the hosted app for live recognition if your browser restricts requests from downloaded files.
 
 ## Edit the two tracks without an API key
 
