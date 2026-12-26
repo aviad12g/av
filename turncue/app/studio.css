@@ -1,0 +1,54 @@
+.columns{display:grid;gap:22px;grid-template-columns:minmax(275px,30%) minmax(0,1fr);align-items:start}
+.panel{padding:23px}
+.row{justify-content:space-between;gap:8px}
+.panel label:not(.consent),form label:not(.consent){display:flex;flex-direction:column;gap:7px;font-weight:750;font-size:.94rem;min-width:0}
+.panel section,label+label,.panel .mini+label,.hint+label,.formarea,.endrow{margin-top:16px}
+input:not([type=checkbox],[type=range]),textarea,select{width:100%;min-width:0;padding:12px 13px;border-radius:9px;line-height:1.5;font-size:1rem;font-weight:520;background:#f9fbfc;border:1px solid #bdcdd3}
+select{appearance:none;padding-right:40px;background:#f9fbfc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath stroke='%23122837' d='m3 6 5 5 5-5' fill='none' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat}
+textarea{resize:vertical}
+.progress{margin:14px 0 6px}
+.progress strong,.status,.check{color:var(--accent)}
+.cutlist{display:grid;gap:5px;max-height:44vh;overflow:auto;position:relative}
+.cut{padding:12px;text-align:left;display:grid;grid-template-columns:22px minmax(0,1fr) 21px;gap:8px}
+.cut span{overflow-wrap:anywhere}
+.cut:hover,.cut[aria-current]{background:var(--mint)}
+.cut span:first-child{font-size:.88rem;color:var(--slate)}
+.source,.hint,.status,small,summary,.warning,.msg{line-height:1.5;font-size:.895rem}
+.source,.hint{margin-top:14px}
+.source{border-top:1px solid var(--line);padding-top:14px}
+.try{font-size:.9rem;min-height:40px;padding:9px 14px;color:var(--accent)}
+.panel .try{margin-top:15px;width:100%}
+.tools{flex-wrap:wrap;gap:10px}
+.tools .outline,.lane .outline{padding:9px 11px;min-height:39px;font-size:.88rem}
+.mini{width:100%;height:clamp(158px,24vh,250px);background:linear-gradient(155deg,#85cce8,#dbf1fd);border-radius:12px;display:flex;justify-content:center;margin-top:16px}
+.mini svg{height:100%;width:100%}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start;margin:16px 0 6px}
+.lane{min-width:0}
+.lane video{width:100%;aspect-ratio:16/9;background:#162937;object-fit:contain;border-radius:10px;margin:8px 0}
+.lane .row{flex-wrap:wrap}
+.lane span,.lane small{font-size:.835rem;color:var(--slate)}
+.lane label:not(.consent){font-size:.85rem;flex-direction:row;align-items:center}
+input.endtime[type=number]{width:84px;font-size:.89rem;padding:6px}
+.end{margin-top:22px}
+.status{font-weight:700;max-width:26em}
+#maker{width:min(720px,94vw);max-width:94vw;max-height:92dvh}
+form{margin-top:15px}
+.duo .upload{border:1px dashed #9ab6ba;border-radius:13px;gap:10px;padding:14px;margin-top:0;background:#eef7f6}
+.upload svg{color:var(--accent)}
+.upload input[type=file]{font-size:.83rem;border:none;background:transparent;padding:3px 0}
+input[type=file]::file-selector-button{background:white;padding:8px;border-radius:6px;border:1px solid #c7d7dc;font-family:inherit;font-weight:700;color:var(--ink);margin-right:7px;cursor:pointer}
+.formarea{display:flex;flex-direction:column;gap:12px}
+small{display:block;color:#445f6e}
+form>small{margin-bottom:16px}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:.94rem;line-height:1.51;font-weight:550}
+.consent input{width:19px;height:19px;flex-shrink:0;margin:2px 0 0;accent-color:var(--accent)}
+form>.consent{margin-top:16px}
+.endrow{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.warning,.msg:not(:empty){padding:12px;background:#fff3d7;border-radius:9px;margin-top:12px;color:#755029;font-weight:600}
+.msg:not(:empty){color:var(--accent);background:var(--mint)}
+.msg.bad:not(:empty){color:#9e3627;background:#ffeee7}
+summary{cursor:pointer;color:var(--accent);font-weight:700}
+details p{font-size:.92rem}
+@media(max-width:950px){.columns{grid-template-columns:1fr}.cutlist{max-height:170px}.panel{padding:18px}.heading .right{width:100%}.edit .heading{gap:14px}.heading #save{width:100%}}
+@media(max-width:580px){.duo{grid-template-columns:1fr}.tools .right{flex-wrap:wrap;justify-content:start;gap:6px}.tools .outline{padding:7px}.panel{padding:15px}.tools .action{width:100%}dialog{padding:19px}.endrow button{padding-inline:12px}}
+

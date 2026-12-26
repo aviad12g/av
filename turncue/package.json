@@ -1,0 +1,19 @@
+{
+ "name": "turncue",
+ "type": "module",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "test": "node --test test/*.test.mjs",
+  "build": "node tools/build.mjs",
+  "start": "node tools/serve.mjs"
+ },
+ "engines": {
+  "node": ">=22"
+ },
+ "devDependencies": {
+  "@resvg/resvg-js": "2.6.2",
+  "axe-core": "4.11.0",
+  "esbuild": "0.25.12"
+ }
+}
