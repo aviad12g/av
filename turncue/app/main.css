@@ -146,3 +146,9 @@ dialog p,dialog h3{margin-top:12px}
 
 .poster #fold{transform:translate(1%,-10%) scale(1.12)}.poster .overlay{align-items:end;padding-bottom:4.5%}.poster .overlay span{display:flex;align-items:center;gap:8px;color:white;background:var(--nav);padding:13px 22px 13px 18px;border-radius:28px;box-shadow:0 3px 10px #28527130;font-size:.98rem}.poster .overlay span svg{color:var(--teal)}.poster .overlay:hover span{background:#19425d}
 @media(max-width:650px){.poster .overlay span{padding:9px 13px;font-size:.86rem}.poster #fold{transform:translate(1%,-10%) scale(1.09)}}
+
+.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;background:var(--mint);padding:14px 18px;margin-bottom:18px}
+.intro p,.handoff{font-size:.94rem}.intro p{color:#36505c}.intro button{flex:none;color:var(--accent);border-color:#7bb6ac}
+.handoff{color:#07594e;background:var(--mint);margin:0 18px 12px;padding:10px 14px;border-radius:10px;font-weight:700}
+#readyHelp{margin-bottom:16px}.prefs .switch{min-height:32px}
+@media(max-width:650px){.intro{align-items:stretch;flex-direction:column;gap:9px;padding:12px 14px}.intro button{min-height:42px}}

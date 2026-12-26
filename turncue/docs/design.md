@@ -18,4 +18,4 @@ On the authoring side, compare suggested cuts with a fluent signer's boundaries.
 
 ## Verification scope
 
-Unit tests use deterministic motion traces and mock provider responses. Browser checks use a generated color pattern, the practice clips and synthetic timings. The walkthrough demonstrates the editor and standalone player. The practice clips do not exercise sign language recognition. A live test needs a consenting clip and a separate Sign-Speak credential.
+Unit tests use deterministic motion traces and mock provider responses. Browser checks use a generated color pattern, the practice clips and synthetic timings. The walkthrough demonstrates the editor and standalone player. The practice clips do not exercise sign language recognition. A separate live test used a three-second non-signing control on December 26. See the README for the result and limits. Translation quality still needs a consenting signer and review by fluent ASL users.

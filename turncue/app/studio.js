@@ -11,9 +11,9 @@ let lesson=sample(),dispose=()=>{},clips=[],history=[],selection=0,dirty=false
 const warn=(e)=>e?.name==='AbortError'?'Canceled.':e?.message||String(e)
 function watch(i=0){
   dispose()
-  dispose=player(root,lesson,{initial:i,edit:studio,create:newLesson,practice:dirty?null:rehearse})
+  dispose=player(root,lesson,{initial:i,edit:studio,create:newLesson,practice:dirty?null:()=>rehearse(true)})
 }
-async function rehearse(){
+async function rehearse(preview=false){
   const controller=new AbortController(), items=[]
   const dlg=modal('practice','Try both tracks',`
     <p>This rehearsal pairs text cards with paper folds. It uses handmade timings in place of a signed video and an IRIS 5 response. Your files stay untouched. No key or upload needed.</p>
@@ -23,7 +23,8 @@ async function rehearse(){
   q('#cancelPractice',dlg).onclick=()=>{controller.abort();dlg.close()}
   try {
     for(const name of ['cards.mp4','folds.mp4']){
-      const res=await fetch('assets/'+name,{signal,credentials:'omit'})
+      const src=typeof practiceFiles==='undefined'?'assets/'+name:'data:video/mp4;base64,'+practiceFiles[name]
+      const res=await fetch(src,{signal,credentials:'omit'})
       if(!res.ok)throw Error('Practice clip unavailable. Reload or choose New lesson.')
       const file=new File([await res.blob()],name,{type:'video/mp4'})
       items.push(await inspectFile(file,signal))
@@ -37,7 +38,7 @@ async function rehearse(){
     lesson={kind:'practice',title:'Fold a paper jet',provider:'Text rehearsal · Handmade timings',
       signer:a.url,demo:b.url,motion:!!motion.length,steps,
       notice:'These practice clips use text cards and handmade timings. No ASL or model output.'}
-    history=[];dirty=false;dlg.close();studio(0)
+    history=[];dirty=false;dlg.close();if(preview===true)watch(0);else studio(0)
   }catch(e){
     items.forEach(release)
     if(!signal.aborted)status(warn(e))
@@ -125,6 +126,7 @@ function newLesson(){
         try{motion=await motionOf(b.el,signal,p=>status('Finding pauses on device · '+p+'%'))}
         catch{signal.throwIfAborted();notice+=' Using timing alone because the motion scan was unavailable.'}
       }
+      // A blank recognition must never become an invented instruction.
       const steps=draft(job,a.duration,b.duration,motion)
       if(type==='manual')steps.forEach((s,i)=>{s.label='Step '+(i+1);s.text=''})
       dispose()

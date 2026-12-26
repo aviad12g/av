@@ -2,13 +2,19 @@
 
 **An ASL explanation, a demonstration, then time to try it.**
 
-[Try TurnCue](https://turncue.aviadcoh.chatgpt.site) · [Watch the 84-second walkthrough](https://turncue.aviadcoh.chatgpt.site/TurnCue.mp4) · [Read the captions](docs/TurnCue.vtt)
+[Download the complete studio](https://github.com/aviad12g/av/raw/refs/heads/master/turncue/TurnCue.html) · [Watch the 84-second demo](https://youtu.be/s0NuKW5vrtY) · [Read the captions](docs/TurnCue.vtt) · [Open the original web demo](https://turncue.aviadcoh.chatgpt.site/)
 
 ![TurnCue showing a paper jet with five lesson steps and an independent playback control](docs/lesson.png)
 
 A student following a craft tutorial can miss a small hand movement while looking at a signed explanation. TurnCue lets the teacher record each just once. Studio connects the two timelines and the lesson plays them in sequence. The original signing stays intact and can be replayed independently of the task.
 
-## Try it without an API key
+## Try the new player in 30 seconds
+
+Open **TurnCue.html** in a modern desktop browser. Everything needed for the rehearsal is included. Select **Try both tracks**, turn on **Wait before action** and press Play. Read the first card, then look away for a few seconds. The fold waits until you choose **Show action** or press **A**. Press **S** to revisit the explanation. Pause after each step is a separate setting, so you decide when to start watching and when to try the step yourself.
+
+The downloadable edition adds the learner-controlled pause, direct two-track preview and keyboard shortcuts. The original web demo and walkthrough show the earlier automatic transition. Use the hosted app or a local web server for live recognition if your browser restricts requests from downloaded files.
+
+## Edit the two tracks without an API key
 
 1. Play **Fold a paper jet**. Each fold pauses at the end. Slow down, replay or choose another step.
 2. Open **Studio** and choose **Try both tracks**. The two practice videos are original text cards and folding diagrams. They use handwritten timestamps. There is no ASL or live model output in this rehearsal.
@@ -45,7 +51,7 @@ npm run build
 npm start
 ```
 
-Open `http://127.0.0.1:5173/`. The build emits a static site in `dist/`. No account or backend is needed for the local exercise.
+Open `http://127.0.0.1:5173/`. The build emits a static site in `dist/`. Run `node tools/portable.mjs` after the build to create the self-contained studio in `dist/TurnCue.html`. No account or backend is needed for the local exercise.
 
 For end-to-end checks, install Chromium, Python Playwright and FFmpeg. Set `CHROME` if your browser binary is elsewhere.
 
@@ -55,6 +61,12 @@ CHROME=/usr/bin/chromium python test/ui.py
 ```
 
 The suite routes requests to local build files with external networking disabled. It checks layouts from 320 through 1440 pixels, caption import, edits, export, replay, and automated axe checks of WCAG 2.0/2.1 A and AA rules. Automated checks cover only a subset of accessibility. For the practice footage, `node tools/render.mjs` can regenerate both clips with FFmpeg and DejaVu Sans installed.
+
+## Live verification on December 26, 2026
+
+The hosted studio sent a three-second text-only control through the real IRIS 5 Glance workflow. The app showed the queue and translation states, reported no signing, confirmed the temporary input deletion request succeeded and kept the existing lesson. Analytics counted one recognition request. The temporary publishable key was revoked. No credentials are needed to try the included rehearsal.
+
+This control checks the connection and the empty-result behavior. It cannot measure ASL accuracy. The timings in the included rehearsal are written by hand. A consenting signer and a fluent reviewer are still needed to assess signed lesson quality.
 
 ## Evidence and limits
 

@@ -1,4 +1,4 @@
-import {time,limit} from './lib/lesson.js'
+import {time,limit,afterClip} from './lib/lesson.js'
 import {paperSVG,sky} from './lib/fold.js'
 import {q,qa,icon,logo,escapeHTML as esc} from './lib/ui.js'
 
@@ -19,6 +19,9 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
    <div class="heading"><div><div class="eyebrow">${sample?'Origami workshop':rehearsal?'Text rehearsal':hasSign?'Signed lesson':'Workshop'}</div>
     <h1>${esc(lesson.title)}</h1></div>
     <div class="meta">${icon('clock',16)} <span>${time(steps.at(-1).b+steps.at(-1).d)}</span><i></i><span>${n} ${n===1?'step':'steps'}</span>${sample?'<i></i><span>Text &amp; motion sample</span>':''}</div></div>
+   ${sample&&practice?`<div class="intro">
+    <div><strong>Watch one thing at a time.</strong><p>Try a card followed by a fold. In a signed lesson, the teacher’s ASL takes the card’s place.</p></div>
+    <button id="practiceLink" class="outline">${icon('play',17)}Try both tracks</button></div>`:''}
    <div class="deck">
    <article class="focus" aria-label="Lesson player">
     <div class="theater">
@@ -45,6 +48,7 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
     </div>
     <div class="actions">${ctl('prev','Previous step','prev','outline')}
      <button id="forward" class="action"></button></div></div>
+    <p class="handoff" role="status" hidden id="handoff"></p>
     <div class="phasebar" ${hasSign?'':'hidden'}><button id="seesign">${icon('sign',18)} ${rehearsal?'Read card':'Watch ASL'}</button><button id="seedemo">${icon('lesson',18)} Watch action</button></div>
    </article>
    <aside class="steps" aria-label="Lesson steps">
@@ -53,12 +57,15 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
      <span class="tile">${sample?paperSVG(i,1,true):icon('sign',22)}</span>
      <span class="sdesc"><span class="slabel">${esc(s.label)}</span><span class="duration">${time(Math.ceil(s.b-s.a+s.d-s.c))}</span></span>
      <span class="number">${i+1}</span></button>`).join('')}</div>
-    <div class="prefs"><label class="switch"><input role="switch" type="checkbox" id="wait" checked><span>Pause after each step</span><i></i></label>
+    <div class="prefs">
+      ${hasSign?`<label class="switch"><input role="switch" type="checkbox" id="ready" aria-describedby="readyHelp"><span>Wait before action</span><i></i></label>
+      <p id="readyHelp">Choose when the demonstration begins.</p>`:''}
+      <label class="switch"><input role="switch" type="checkbox" id="wait" checked><span>Pause after each step</span><i></i></label>
       <p>Take as long as you need to try it.</p>
     </div>
    </aside></div>
    <footer><span>${icon('keyboard',19)}<kbd>Space</kbd> Play or pause <kbd>R</kbd> Replay <kbd>←</kbd><kbd>→</kbd> Steps</span>
-    ${sample&&practice?'<button id="practiceLink" class="outline try">Try both tracks</button>':'<span>'+(standalone?'Plays on your device':rehearsal?'Text cards · Handmade timing':'One visual focus at a time')+'</span>'}</footer>
+    ${'<span>'+(standalone?'Plays on your device':rehearsal?'Text cards · Handmade timing':'One visual focus at a time')+'</span>'}</footer>
   </main>`
   const $=s=>q(s,root)
   function takeDownPoster(){
@@ -98,7 +105,7 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
     $('#toggle').innerHTML=icon(playing?'pause':progress>=.999?'start':'play',18)
     $('#toggle').setAttribute('aria-label',title)
     $('#toggle').title=title
-    $('#overlay').setAttribute('aria-label',title+' clip')
+    $('#overlay').setAttribute('aria-label',title.endsWith('clip')?title:title+' clip')
     $('.screen').classList.toggle('is-playing',playing)
   }
   function stop(){
@@ -111,6 +118,7 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
   function jump(k,lane,autoplay=false){
     if(duration())takeDownPoster()
     stop()
+    $('#handoff').hidden=true
     phase=lane;index=limit(k,0,n-1);done=false;progress=0;drawAt=-1
     $('.finished').hidden=true
     $('#stageError').hidden=true
@@ -152,11 +160,18 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
   function finish(){
     if(!playing)return
     stop();progress=1;paint(true);setButton()
-    if(phase==='sign')jump(index,'demo',true)
-    else if(!$('#wait').checked) {
-      if(index<n-1)jump(index+1,firstPhase,true)
-      else endLesson()
+    const target=afterClip(phase,$('#ready')?.checked,$('#wait').checked,index===n-1)
+    // A frame callback can land just inside the following step. Hold a
+    // frame from the current clip while the learner looks away.
+    if(active&&(target==='hold'||target==='pause')){
+      active.currentTime=Math.max(srcStart,srcEnd-Math.min(.06,duration()/2))
     }
+    if(target==='hold'){
+      $('#handoff').textContent='Ready to watch? Choose Show action or press A.'
+      $('#handoff').hidden=false
+    }else if(target==='action')jump(index,'demo',true)
+    else if(target==='next')jump(index+1,firstPhase,true)
+    else if(target==='finish')endLesson()
   }
   function tick(t){
     if(!playing)return
@@ -167,6 +182,7 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
     frame=requestAnimationFrame(tick)
   }
   async function play(){
+    $('#handoff').hidden=true
     takeDownPoster()
     if(done)return jump(0,firstPhase,true)
     if(progress>=.999){progress=0;if(active)active.currentTime=srcStart}
@@ -189,6 +205,9 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
     jump(index+1,firstPhase,true)
   }
   on('toggle',toggle);on('overlay',toggle);on('replay',replay);on('forward',advance);on('prev',prev)
+  if(hasSign)$('#ready').onchange=()=>{
+    if(!$('#ready').checked&&!$('#handoff').hidden)jump(index,'demo',true)
+  }
   on('again',()=>jump(0,firstPhase,true))
   on('seesign',()=>jump(index,'sign',true))
   on('seedemo',()=>jump(index,'demo',true))
@@ -206,7 +225,7 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
     }
   })
   $('#scrub').oninput=e=>{
-    takeDownPoster();stop();done=false;$('.finished').hidden=true
+    $('#handoff').hidden=true;takeDownPoster();stop();done=false;$('.finished').hidden=true
     progress=+e.target.value/1000
     if(active)active.currentTime=srcStart+progress*duration()
     paint(true);setButton()
@@ -221,6 +240,8 @@ export function player(root,lesson,{initial=0,edit,create,practice,standalone=fa
     if(e.target.matches('input,textarea,select,[contenteditable]'))return
     if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();toggle()}
     if(e.key.toLowerCase()==='r')replay()
+    if(hasSign&&!e.repeat&&e.key.toLowerCase()==='a')jump(index,'demo',true)
+    if(hasSign&&!e.repeat&&e.key.toLowerCase()==='s')jump(index,'sign',true)
     if(e.key==='ArrowRight')jump(Math.min(index+1,n-1),firstPhase,false)
     if(e.key==='ArrowLeft')jump(Math.max(index-1,0),firstPhase,false)
     if(e.key==='Escape')$('.focus').classList.remove('maximized')
@@ -243,7 +264,7 @@ function showHelp(offline){
   dialog.setAttribute('aria-labelledby','helpname')
   dialog.innerHTML=`<div class="modalhead"><h2 id="helpname">Watching a lesson</h2><button aria-label="Close" class="plain">${icon('close')}</button></div>
     <p>Press play to start. A signed lesson shows the signer first, then the action. You can replay either clip. Both videos play muted so every instruction works visually.</p>
-    <p>Pause after each step gives you time to follow along. Turn it off to play through the whole lesson.</p>
+    <p>Pause after each step gives you time to follow along. In a two-track lesson, turn on Wait before action to hold the last frame of the explanation until you choose Show action. Press <kbd>S</kbd> for the explanation or <kbd>A</kbd> for the action.</p>
     <p><kbd>Space</kbd> Play or pause on the page. <kbd>R</kbd> Replay. <kbd>←</kbd> <kbd>→</kbd> Change steps. <kbd>Esc</kbd> Exit full screen.</p>
     ${offline?'<p>This lesson is a local file. It makes no network requests.</p>':'<h3>Making a lesson</h3><p>Choose New lesson to pair your ASL explanation with a separate demonstration. Studio lets you review the wording and adjust timings before sharing. The paper jet is a text and motion example without a signing track.</p><p>Keep this tab open while editing. Refreshing clears your work.</p>'}`
   document.body.append(dialog);q('button',dialog).onclick=()=>dialog.close()

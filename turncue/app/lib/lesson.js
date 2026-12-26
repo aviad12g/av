@@ -142,3 +142,10 @@ export function safeJSON(obj) {
   return JSON.stringify(obj).replace(/[<>&\u2028\u2029]/g,m=>'\\u'+m.charCodeAt(0).toString(16).padStart(4,'0'))
 }
 
+
+// The two pauses are independent, even on the final step.
+export function afterClip(phase, waitBeforeAction, waitAfterStep, last) {
+  if (phase === 'sign') return waitBeforeAction ? 'hold' : 'action'
+  if (waitAfterStep) return 'pause'
+  return last ? 'finish' : 'next'
+}
